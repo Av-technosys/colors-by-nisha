@@ -1,6 +1,7 @@
 import "server-only";
 
 import { desc, eq } from "drizzle-orm";
+import { cacheLife, cacheTag } from "next/cache";
 import { db } from "@/lib/db";
 import { blogs, blogCategories } from "@/lib/db/schema";
 import { imageUrl } from "@/helpers/storage/s3";
@@ -45,68 +46,67 @@ function calculateReadTime(content: string): string {
 }
 
 export async function getPublicBlogPosts(): Promise<BlogPost[]> {
-  try {
-    const rows = await db
-      .select({
-        id: blogs.id,
-        title: blogs.title,
-        slug: blogs.slug,
-        category: blogCategories.name,
-        categoryId: blogs.categoryId,
-        publishDate: blogs.publishDate,
-        mainBannerImage: blogs.mainBannerImage,
-        authorName: blogs.authorName,
-        metaTitle: blogs.metaTitle,
-        metaDescription: blogs.metaDescription,
-        content: blogs.content,
-        isDraft: blogs.isDraft,
-        updatedAt: blogs.updatedAt,
-        createdAt: blogs.createdAt,
-      })
-      .from(blogs)
-      .innerJoin(blogCategories, eq(blogs.categoryId, blogCategories.id))
-      .where(eq(blogs.isDraft, false))
-      .orderBy(desc(blogs.publishDate), desc(blogs.createdAt));
+  "use cache";
+  cacheTag("blogs");
+  cacheLife("hours");
 
-    if (!rows || rows.length === 0) {
-      return blogPostsData;
-    }
+  const rows = await db
+    .select({
+      id: blogs.id,
+      title: blogs.title,
+      slug: blogs.slug,
+      category: blogCategories.name,
+      categoryId: blogs.categoryId,
+      publishDate: blogs.publishDate,
+      mainBannerImage: blogs.mainBannerImage,
+      authorName: blogs.authorName,
+      metaTitle: blogs.metaTitle,
+      metaDescription: blogs.metaDescription,
+      content: blogs.content,
+      isDraft: blogs.isDraft,
+      updatedAt: blogs.updatedAt,
+      createdAt: blogs.createdAt,
+    })
+    .from(blogs)
+    .innerJoin(blogCategories, eq(blogs.categoryId, blogCategories.id))
+    .where(eq(blogs.isDraft, false))
+    .orderBy(desc(blogs.publishDate), desc(blogs.createdAt));
 
-    const posts: BlogPost[] = await Promise.all(
-      rows.map(async (row) => {
-        const image = await resolveBlogBannerImage({
-          id: row.id,
-          mainBannerImage: row.mainBannerImage,
-          updatedAt: row.updatedAt,
-        });
-
-        const plainText = getBlogContentText(row.content);
-        const excerpt =
-          row.metaDescription ||
-          (plainText.slice(0, 180) + (plainText.length > 180 ? "..." : ""));
-
-        return {
-          id: row.id,
-          slug: row.slug,
-          title: row.title,
-          category: row.category || "News",
-          excerpt,
-          author: row.authorName,
-          date: formatBlogDate(row.publishDate),
-          readTime: calculateReadTime(row.content),
-          image,
-          contentHtml: sanitizeBlogContent(row.content),
-          intro: "",
-          sections: [],
-        };
-      })
-    );
-
-    return posts;
-  } catch (err) {
-    console.error("Error fetching public blog posts from DB, using fallback:", err);
+  if (!rows || rows.length === 0) {
     return blogPostsData;
   }
+
+  const posts: BlogPost[] = await Promise.all(
+    rows.map(async (row) => {
+      const image = await resolveBlogBannerImage({
+        id: row.id,
+        mainBannerImage: row.mainBannerImage,
+        updatedAt: row.updatedAt,
+      });
+
+      const plainText = getBlogContentText(row.content);
+      const excerpt =
+        row.metaDescription ||
+        (plainText.slice(0, 180) + (plainText.length > 180 ? "..." : ""));
+
+      return {
+        id: row.id,
+        slug: row.slug,
+        title: row.title,
+        category: row.category || "News",
+        excerpt,
+        author: row.authorName,
+        date: formatBlogDate(row.publishDate),
+        readTime: calculateReadTime(row.content),
+        image,
+        contentHtml: sanitizeBlogContent(row.content),
+        intro: "",
+        sections: [],
+      };
+    })
+  );
+
+  return posts;
 }
 
 export async function getPublicBlogPostBySlug(slug: string): Promise<{
@@ -115,6 +115,10 @@ export async function getPublicBlogPostBySlug(slug: string): Promise<{
   next: BlogPost | null;
   relatedPosts: BlogPost[];
 }> {
+  "use cache";
+  cacheTag("blogs", `blog-${slug}`);
+  cacheLife("hours");
+
   const allPosts = await getPublicBlogPosts();
   const currentIndex = allPosts.findIndex((p) => p.slug === slug);
 

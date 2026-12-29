@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { BlogPostDetailContent } from "@/components/blog/BlogPostDetailContent";
+import { blogPostsData } from "@/data/blogs";
 import { getPublicBlogPostBySlug, getPublicBlogPosts } from "@/helpers/public-blogs";
 
 interface BlogPostPageProps {
@@ -10,8 +11,11 @@ interface BlogPostPageProps {
 }
 
 export async function generateStaticParams() {
-  const posts = await getPublicBlogPosts();
-  return posts.map((p) => ({ slug: p.slug }));
+  try {
+    const posts = await getPublicBlogPosts();
+    if (posts.length > 0) return posts.map((p) => ({ slug: p.slug }));
+  } catch {}
+  return blogPostsData.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {

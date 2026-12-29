@@ -1,8 +1,7 @@
 import "server-only";
 
-import { cache } from "react";
 import { and, asc, desc, eq, inArray, ne, or, sql } from "drizzle-orm";
-import { io } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 import { db } from "@/lib/db";
 import { products, productMedia, productVariants } from "@/lib/db/schema";
 import { imageUrl } from "@/helpers/storage/s3";
@@ -57,6 +56,10 @@ async function toProduct(row: ProductRecord): Promise<ProductItem> {
 }
 
 export async function getCatalogProduct(identifier: string) {
+  "use cache";
+  cacheTag("products");
+  cacheLife("hours");
+
   const row = await db.query.products.findFirst({
     where: and(published, or(eq(products.slug, identifier), sql`lower(${products.name}) = ${identifier.toLowerCase()}`)),
     with: productRelations,
@@ -64,18 +67,24 @@ export async function getCatalogProduct(identifier: string) {
   return row ? toProduct(row) : null;
 }
 
-export const getShopProducts = cache(async () => {
-  await io();
+export async function getShopProducts() {
+  "use cache";
+  cacheTag("products");
+  cacheLife("hours");
+
   const rows = await db.query.products.findMany({
     where: published,
     with: productRelations,
     orderBy: [desc(products.createdAt), asc(products.id)],
   });
   return Promise.all(rows.map(toProduct));
-});
+}
 
-export const getStoreProduct = cache(async (slug: string) => {
-  await io();
+export async function getStoreProduct(slug: string) {
+  "use cache";
+  cacheTag("products", `product-${slug}`);
+  cacheLife("hours");
+
   try {
     const row = await readProduct(slug);
     if (row) return await toProduct(row);
@@ -85,20 +94,28 @@ export const getStoreProduct = cache(async (slug: string) => {
       p.slug.toLowerCase() === slug.toLowerCase() ||
       p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") === slug.toLowerCase()
   );
-});
+}
 
-export async function getRelatedStoreProducts(product: ProductItem) {
+async function getCachedRelatedStoreProducts(productId: string, productSlug: string) {
+  "use cache";
+  cacheTag("products", `product-${productSlug}`);
+  cacheLife("hours");
+
   try {
     const rows = await db.query.products.findMany({
-      where: and(published, ne(products.id, product.id)),
+      where: and(published, ne(products.id, productId)),
       with: productRelations,
       orderBy: [
-        sql`case when exists (select 1 from product_categories related_category where related_category.product_id = ${products.id} and related_category.category_id in (select category_id from product_categories current_category where current_category.product_id = ${product.id})) then 0 else 1 end`,
+        sql`case when exists (select 1 from product_categories related_category where related_category.product_id = ${products.id} and related_category.category_id in (select category_id from product_categories current_category where current_category.product_id = ${productId})) then 0 else 1 end`,
         desc(products.createdAt), asc(products.id),
       ],
       limit: 4,
     });
     if (rows && rows.length > 0) return Promise.all(rows.map(toProduct));
   } catch {}
-  return productsData.filter((p) => p.slug !== product.slug).slice(0, 4);
+  return productsData.filter((p) => p.slug !== productSlug).slice(0, 4);
+}
+
+export async function getRelatedStoreProducts(product: ProductItem) {
+  return getCachedRelatedStoreProducts(product.id, product.slug);
 }
