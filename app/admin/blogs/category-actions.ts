@@ -1,7 +1,7 @@
 "use server";
 
 import { eq } from "drizzle-orm";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { db } from "@/lib/db";
 import { blogCategories } from "@/lib/db/schema";
 import { requireAdmin } from "@/helpers/auth/access";
@@ -9,6 +9,7 @@ import { getBlogCategoryList } from "@/helpers/admin/blog-categories";
 import { actionError, requiredText, validateId, validateSlug } from "@/helpers/admin/validation";
 
 function refreshBlogs() {
+  revalidateTag("blogs", "max");
   revalidatePath("/admin/blogs", "layout");
   revalidatePath("/blog", "layout");
 }

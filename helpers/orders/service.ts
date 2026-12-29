@@ -2,7 +2,7 @@ import "server-only";
 
 import { orderEmail } from "@/helpers/mail-templates";
 import { queueMail, notificationEmail } from "@/helpers/mail";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 
 import { and, asc, desc, eq, ilike, inArray, isNull, or, sql } from "drizzle-orm";
 import { db } from "@/lib/db";
@@ -151,6 +151,7 @@ export async function confirmOrderPayment(input: { orderId: string; paymentId: s
     if (customer?.email) queueMail(`payment/${input.paymentId}/customer`, { to: customer.email, ...orderEmail(result.order, "payment", result.issue) });
     queueMail(`payment/${input.paymentId}/admin`, { to: notificationEmail(), ...orderEmail(result.order, "admin", result.issue) });
   }
+  revalidateTag("products", "max");
   revalidatePath("/admin");
   revalidatePath("/dashboard");
   revalidatePath("/admin/payments");
