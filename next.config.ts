@@ -1,8 +1,10 @@
 import type { NextConfig } from "next";
 
 const imageHosts = new Set(["cdn.shopify.com", "colorsbynisha.com", "www.colorsbynisha.com"]);
-if (process.env.AWS_S3_PUBLIC_URL) {
-  const url = new URL(process.env.AWS_S3_PUBLIC_URL);
+const publicAssetUrl = process.env.AWS_S3_PUBLIC_URL;
+const assetPrefix = (process.env.AWS_S3_PREFIX ?? "").replace(/^\/+|\/+$/g, "");
+if (publicAssetUrl) {
+  const url = new URL(publicAssetUrl);
   if (url.protocol === "https:") imageHosts.add(url.hostname);
 }
 if (process.env.AWS_S3_BUCKET && process.env.AWS_REGION) {
@@ -12,6 +14,11 @@ if (process.env.AWS_S3_BUCKET && process.env.AWS_REGION) {
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  env: {
+    NEXT_PUBLIC_MEDIA_BASE_URL: publicAssetUrl
+      ? [publicAssetUrl.replace(/\/+$/, ""), assetPrefix, "uploads"].filter(Boolean).join("/")
+      : "",
+  },
   images: {
     remotePatterns: [...imageHosts].map(hostname => ({ protocol: "https", hostname, port: "" })),
   },

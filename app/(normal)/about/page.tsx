@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { IoStar, IoHeart } from "react-icons/io5";
+import { mediaUrl } from "@/lib/media-url";
 
 export const metadata: Metadata = {
   title: "About Us | Colors by Nisha Vijay",
@@ -11,37 +12,37 @@ export const metadata: Metadata = {
 
 const featureCards = [
   {
-    image: "/About-us/card1.png",
+    image: mediaUrl("/About-us/card1.png"),
     title: "Crafted with Heritage",
     description:
       "Every creation reflects timeless traditions, intricate craftsmanship and thoughtful design, bringing the beauty of our cultural heritage into the modern world.",
   },
   {
-    image: "/About-us/card2.png",
+    image: mediaUrl("/About-us/card2.png"),
     title: "Curated Ethnic Elegance",
     description:
       "Step into our boutique to explore meticulously crafted traditional wear, offering the perfect mix of style and grace.",
   },
   {
-    image: "/About-us/card3.png",
+    image: mediaUrl("/About-us/card3.png"),
     title: "Modern Festive Charm",
     description:
       "Experience the perfect harmony of traditional craftsmanship and modern pastel palettes, designed to make every celebration truly unforgettable.",
   },
   {
-    image: "/About-us/card4.png",
+    image: mediaUrl("/About-us/card4.png"),
     title: "The Heart of Tradition",
     description:
       "Creating breathtaking ethnic ensembles with uncompromising quality and rich details. Our royal designs beautifully honor timeless femininity and classic Indian artistry.",
   },
   {
-    image: "/About-us/card5.png",
+    image: mediaUrl("/About-us/card5.png"),
     title: "Royal Festive Collection",
     description:
       "Discover our regal assortment of lehengas, gowns, and ethnic sets, beautifully crafted to bring a touch of majestic elegance to your grandest celebrations.",
   },
   {
-    image: "/About-us/card6.png",
+    image: mediaUrl("/About-us/card6.png"),
     title: "Celebrate Your Style",
     description:
       "Embrace the joy of dressing up with our vibrant ensembles, meticulously crafted to bring elegance, movement, and royal charm to your celebrations.",
@@ -50,15 +51,17 @@ const featureCards = [
 
 export default function AboutUsPage() {
   const heroAlt = "About Us: Our Journey in Ethnic Wear, Colors by Nisha Vijay";
-  const { props: { srcSet: desktopHeroSrcSet } } = getImageProps({
-    src: "/About-us/Our Journey in Ethnic Wear (1).png",
+  const { props: { src: desktopHeroSrc } } = getImageProps({
+    src: mediaUrl("/About-us/Our Journey in Ethnic Wear (1).png"),
+    unoptimized: true,
     alt: heroAlt,
     width: 1864,
     height: 843,
     sizes: "100vw",
   });
   const { props: mobileHeroProps } = getImageProps({
-    src: "/About-us/Our Journey in Ethnic Wear.png",
+    src: mediaUrl("/About-us/Our Journey in Ethnic Wear.png"),
+    unoptimized: true,
     alt: heroAlt,
     width: 1086,
     height: 1448,
@@ -70,7 +73,7 @@ export default function AboutUsPage() {
       {/* 1. Hero Banner Image */}
       <section className="w-full relative overflow-hidden" aria-label="About Hero Banner">
         <picture className="block w-full aspect-[3/4] md:aspect-[1864/843]">
-          <source media="(min-width: 768px)" srcSet={desktopHeroSrcSet} />
+          <source media="(min-width: 768px)" srcSet={desktopHeroSrc} />
           <img {...mobileHeroProps} alt={heroAlt} loading="eager" fetchPriority="high" className="h-full w-full object-cover" />
         </picture>
       </section>
@@ -93,7 +96,8 @@ export default function AboutUsPage() {
             {/* Column 1: Tall Artisan Portrait */}
             <div className="relative aspect-[4/3] md:aspect-auto md:h-full md:min-h-[540px] overflow-hidden rounded-md bg-neutral-100">
               <Image
-                src="/About-us/karigar1.png"
+                src={mediaUrl("/About-us/karigar1.png")}
+                unoptimized
                 alt="Artisan craftsmanship at Colors by Nisha Vijay"
                 fill
                 sizes="(max-width: 768px) 100vw, 33vw"
@@ -110,7 +114,8 @@ export default function AboutUsPage() {
             <div className="flex flex-col gap-4 md:gap-5 lg:gap-6">
               <div className="relative aspect-[4/3] flex-1 md:min-h-[255px] overflow-hidden rounded-md bg-neutral-100">
                 <Image
-                  src="/About-us/karigar2.png"
+                  src={mediaUrl("/About-us/karigar2.png")}
+                  unoptimized
                   alt="The Making Of An Heirloom"
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
@@ -125,7 +130,8 @@ export default function AboutUsPage() {
 
               <div className="relative aspect-[4/3] flex-1 md:min-h-[255px] overflow-hidden rounded-md bg-neutral-100">
                 <Image
-                  src="/About-us/karigar3.png"
+                  src={mediaUrl("/About-us/karigar3.png")}
+                  unoptimized
                   alt="Karigar artisans at work"
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
@@ -142,7 +148,8 @@ export default function AboutUsPage() {
             {/* Column 3: Tall Embroidery & Lotus Motif Portrait */}
             <div className="relative aspect-[4/3] md:aspect-auto md:h-full md:min-h-[540px] overflow-hidden rounded-md bg-neutral-100">
               <Image
-                src="/About-us/karigar4.png"
+                src={mediaUrl("/About-us/karigar4.png")}
+                unoptimized
                 alt="Intricate handcrafted lotus embroidery detail"
                 fill
                 sizes="(max-width: 768px) 100vw, 33vw"
@@ -165,7 +172,8 @@ export default function AboutUsPage() {
             {/* Left Column: Image (Aligned directly under left column, reduced height) */}
             <div className="relative w-full aspect-[4/5] md:aspect-auto md:h-[460px] lg:h-[500px] overflow-hidden rounded-md bg-neutral-100 shadow-sm">
               <Image
-                src="/About-us/elegance.png"
+                src={mediaUrl("/About-us/elegance.png")}
+                unoptimized
                 alt="Elegance in Every Stitch - Colors by Nisha Vijay"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
@@ -229,7 +237,8 @@ export default function AboutUsPage() {
             {/* Right Column: Image*/}
             <div className="order-1 md:order-2 relative w-full aspect-[4/5] md:aspect-auto md:h-[460px] lg:h-[500px] overflow-hidden rounded-md bg-neutral-100 shadow-sm">
               <Image
-                src="/About-us/timeless.png"
+                src={mediaUrl("/About-us/timeless.png")}
+                unoptimized
                 alt="Timeless Products - Exquisite Craftsmanship"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
@@ -299,6 +308,7 @@ export default function AboutUsPage() {
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-md bg-neutral-100 shadow-xs">
                   <Image
                     src={card.image}
+                    unoptimized
                     alt={card.title}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"

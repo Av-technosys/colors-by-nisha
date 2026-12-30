@@ -9,6 +9,7 @@ import { formatINR, type ProductItem } from "@/data/products";
 import { Modal } from "@/components/ui/Modal";
 import { Button } from "@/components/ui/Button";
 import { useStore } from "@/components/store/StoreContext";
+import { mediaUrl } from "@/lib/media-url";
 
 interface QuickViewModalProps {
   product: ProductItem | null;
@@ -31,7 +32,7 @@ export function QuickViewModal({ product: originalProduct, onClose }: QuickViewM
     const n = v.name.toLowerCase().trim();
     return n === "standard" || n === "default title" || n === "title";
   });
-  const images = product.images.length > 0 ? product.images : ["/Home/images/010_flamingo_fable__IMG_0053.jpg"];
+  const images = product.images.length > 0 ? product.images : [mediaUrl("/Home/images/010_flamingo_fable__IMG_0053.jpg")];
   const activeImage = images[activeImageIdx] || images[0];
 
   const handlePrev = (e: React.MouseEvent) => {

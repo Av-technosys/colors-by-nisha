@@ -26,6 +26,7 @@ import {
   IoPersonOutline,
   IoShieldCheckmarkOutline,
 } from "react-icons/io5";
+import { mediaUrl } from "@/lib/media-url";
 
 interface AuthPageProps {
   mode: "signup" | "login" | "forgot" | "verify-otp";
@@ -379,7 +380,8 @@ export default function AuthPage({ mode }: AuthPageProps) {
       )}
       <div className="relative hidden lg:block lg:w-1/2 h-full bg-neutral-900 shrink-0 overflow-hidden">
         <Image
-          src="/Home/images/022_enchanted_vrindavan__IMG_0090.jpg"
+          src={mediaUrl("/Home/images/022_enchanted_vrindavan__IMG_0090.jpg")}
+          unoptimized
           alt="Enchanted Vrindavan Pichwai Lehenga"
           fill
           priority
@@ -414,7 +416,8 @@ export default function AuthPage({ mode }: AuthPageProps) {
             >
               <div className="relative h-[80px] w-[68px] sm:h-[88px] sm:w-[75px]">
                 <Image
-                  src="/Home/images/001_colorsbynishavijay__IMG_4986.png"
+                  src={mediaUrl("/Home/images/001_colorsbynishavijay__IMG_4986.png")}
+                  unoptimized
                   alt="Colors by Nisha Vijay Logo"
                   fill
                   priority
