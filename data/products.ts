@@ -1,3 +1,5 @@
+import { mediaUrl } from "@/lib/media-url";
+
 export interface ProductVariant {
   id: string;
   name: string;
@@ -96,9 +98,9 @@ export const productsData: ProductItem[] = [
     inStock: true,
     stockCount: 5,
     images: [
-      "/Home/images/010_flamingo_fable__IMG_0053.jpg",
-      "/Home/images/011_flamingo_fable__IMG_0055.jpg",
-      "/Home/images/012_flamingo_fable__IMG_0052.jpg",
+      mediaUrl("/Home/images/010_flamingo_fable__IMG_0053.jpg"),
+      mediaUrl("/Home/images/011_flamingo_fable__IMG_0055.jpg"),
+      mediaUrl("/Home/images/012_flamingo_fable__IMG_0052.jpg"),
     ],
     description:
       "A dual tone wonder featuring rich contrasting palettes. Celeste Bloom and Rosé Reverie captures the celebratory charm of blooming springtime with modern silhouettes and signature hand embroidery.",
@@ -122,8 +124,8 @@ export const productsData: ProductItem[] = [
     inStock: true,
     stockCount: 4,
     images: [
-      "/Home/images/036_ivory_bloom__ivorybloom1.jpg",
-      "/Home/images/037_ivory_bloom__ivorybloom3.jpg",
+      mediaUrl("/Home/images/036_ivory_bloom__ivorybloom1.jpg"),
+      mediaUrl("/Home/images/037_ivory_bloom__ivorybloom3.jpg"),
     ],
     description:
       "Celestial Bloom blends traditional ivory grace with contemporary gold accents. Intricate craftsmanship ensures you radiate poise at every celebration.",
@@ -147,8 +149,8 @@ export const productsData: ProductItem[] = [
     inStock: true,
     stockCount: 2,
     images: [
-      "/Home/images/008_kesari_whisper_ivory_whisper__IMG_0039.jpg",
-      "/Home/images/057_kesari_whisper_ivory_whisper__IMG_0037.jpg",
+      mediaUrl("/Home/images/008_kesari_whisper_ivory_whisper__IMG_0039.jpg"),
+      mediaUrl("/Home/images/057_kesari_whisper_ivory_whisper__IMG_0037.jpg"),
     ],
     description:
       "Featuring a magnificent double-layer flare with heritage lotus motifs and a contemporary orange cap-style frill blouse. A stunning statement for sangeet or destination weddings.",
@@ -173,9 +175,9 @@ export const productsData: ProductItem[] = [
     stockCount: 2,
     badge: "Bestseller",
     images: [
-      "/Home/images/022_enchanted_vrindavan__IMG_0090.jpg",
-      "/Home/images/023_enchanted_vrindavan__IMG_0088.jpg",
-      "/Home/images/024_enchanted_vrindavan__IMG_0089.jpg",
+      mediaUrl("/Home/images/022_enchanted_vrindavan__IMG_0090.jpg"),
+      mediaUrl("/Home/images/023_enchanted_vrindavan__IMG_0088.jpg"),
+      mediaUrl("/Home/images/024_enchanted_vrindavan__IMG_0089.jpg"),
     ],
     description:
       "A bridal masterpiece capturing the sacred, poetic gardens of Vrindavan. Intricate peacocks, blooming kadamba trees, and flowing rivers are brought alive with heirloom zardozi and resham embroidery.",
@@ -200,10 +202,10 @@ export const productsData: ProductItem[] = [
     inStock: true,
     stockCount: 6,
     images: [
-      "/Home/images/010_flamingo_fable__IMG_0053.jpg",
-      "/Home/images/011_flamingo_fable__IMG_0055.jpg",
-      "/Home/images/012_flamingo_fable__IMG_0052.jpg",
-      "/Home/images/013_flamingo_fable__IMG_0054.jpg",
+      mediaUrl("/Home/images/010_flamingo_fable__IMG_0053.jpg"),
+      mediaUrl("/Home/images/011_flamingo_fable__IMG_0055.jpg"),
+      mediaUrl("/Home/images/012_flamingo_fable__IMG_0052.jpg"),
+      mediaUrl("/Home/images/013_flamingo_fable__IMG_0054.jpg"),
     ],
     description:
       "A celebration of art and nature, Flamingo Fable is a contemporary lehenga that blends playful elegance with effortless sophistication. Featuring an exclusive botanical print inspired by blooming florals and exotic birds, the ensemble is paired with a structured blouse delicately embellished with intricate pearl and sequin work. The flowing lehenga creates graceful movement while offering a fresh, modern take on festive dressing. Perfect for destination weddings, mehendi ceremonies, brunch celebrations, and resort festivities, Flamingo Fable is designed to make a statement with understated luxury.",
@@ -233,10 +235,10 @@ export const productsData: ProductItem[] = [
     inStock: true,
     stockCount: 3,
     images: [
-      "/Home/images/015_kesari_rang__IMG_0124.jpg",
-      "/Home/images/016_kesari_rang__IMG_0125.jpg",
-      "/Home/images/017_kesari_rang__IMG_0126.jpg",
-      "/Home/images/018_kesari_rang__IMG_0127.jpg",
+      mediaUrl("/Home/images/015_kesari_rang__IMG_0124.jpg"),
+      mediaUrl("/Home/images/016_kesari_rang__IMG_0125.jpg"),
+      mediaUrl("/Home/images/017_kesari_rang__IMG_0126.jpg"),
+      mediaUrl("/Home/images/018_kesari_rang__IMG_0127.jpg"),
     ],
     description:
       "A royal saffron ode to Rajputana grandeur. Kesari Rang combines vibrant auspicious hues with rich golden zari borders and masterful cutwork detailing.",
@@ -258,10 +260,10 @@ export const productsData: ProductItem[] = [
     inStock: true,
     stockCount: 4,
     images: [
-      "/Home/images/026_moonlit_manor__IMG_0017.jpg",
-      "/Home/images/027_moonlit_manor__IMG_0016.jpg",
-      "/Home/images/028_moonlit_manor__IMG_0018.jpg",
-      "/Home/images/029_moonlit_manor__IMG_0015.jpg",
+      mediaUrl("/Home/images/026_moonlit_manor__IMG_0017.jpg"),
+      mediaUrl("/Home/images/027_moonlit_manor__IMG_0016.jpg"),
+      mediaUrl("/Home/images/028_moonlit_manor__IMG_0018.jpg"),
+      mediaUrl("/Home/images/029_moonlit_manor__IMG_0015.jpg"),
     ],
     description:
       "Midnight hues infused with celestial silver stardust. Designed for receptions and cocktail evenings where understated luxury speaks volumes.",
@@ -283,8 +285,8 @@ export const productsData: ProductItem[] = [
     inStock: true,
     stockCount: 5,
     images: [
-      "/Home/images/030_noori__IMG_0144.jpg",
-      "/Home/images/031_noori__IMG_0145.jpg",
+      mediaUrl("/Home/images/030_noori__IMG_0144.jpg"),
+      mediaUrl("/Home/images/031_noori__IMG_0145.jpg"),
     ],
     description:
       "A radiant ensemble radiating pristine luminosity. Delicately woven patterns paired with a handcrafted designer blouse for grand festive events.",
@@ -306,8 +308,8 @@ export const productsData: ProductItem[] = [
     inStock: true,
     stockCount: 4,
     images: [
-      "/Home/images/032_noor__IMG_0152.jpg",
-      "/Home/images/033_noor__IMG_0151.jpg",
+      mediaUrl("/Home/images/032_noor__IMG_0152.jpg"),
+      mediaUrl("/Home/images/033_noor__IMG_0151.jpg"),
     ],
     description:
       "The Noor saree cascades gracefully in fluid silk chiffon, accented by delicate scalloped borders and understated pearl handwork along the pallu.",
@@ -330,8 +332,8 @@ export const productsData: ProductItem[] = [
     inStock: true,
     stockCount: 4,
     images: [
-      "/Home/images/034_meher__meher.jpg",
-      "/Home/images/035_meher__meher1.jpg",
+      mediaUrl("/Home/images/034_meher__meher.jpg"),
+      mediaUrl("/Home/images/035_meher__meher1.jpg"),
     ],
     description:
       "Meher radiates pure warmth with timeless motifs, tailored in an effortless silhouette suited for mehendi and intimate celebratory gatherings.",
@@ -353,8 +355,8 @@ export const productsData: ProductItem[] = [
     inStock: true,
     stockCount: 3,
     images: [
-      "/Home/images/036_ivory_bloom__ivorybloom1.jpg",
-      "/Home/images/037_ivory_bloom__ivorybloom3.jpg",
+      mediaUrl("/Home/images/036_ivory_bloom__ivorybloom1.jpg"),
+      mediaUrl("/Home/images/037_ivory_bloom__ivorybloom3.jpg"),
     ],
     description:
       "Subtle ivory hues with intricate tonal threadwork and shimmering golden accents. An eternal favourite for day weddings and royal celebrations.",
@@ -376,8 +378,8 @@ export const productsData: ProductItem[] = [
     inStock: true,
     stockCount: 2,
     images: [
-      "/Home/images/038_pastel_prism__PASTELPRISM.jpg",
-      "/Home/images/039_pastel_prism__PASTELPRISM2.jpg",
+      mediaUrl("/Home/images/038_pastel_prism__PASTELPRISM.jpg"),
+      mediaUrl("/Home/images/039_pastel_prism__PASTELPRISM2.jpg"),
     ],
     description:
       "A prism of delicate lavender, blush pink, and mint hues harmoniously blended into a sweeping fairytale lehenga.",
@@ -399,8 +401,8 @@ export const productsData: ProductItem[] = [
     inStock: true,
     stockCount: 4,
     images: [
-      "/Home/images/040_gaurika__GAURIKA.jpg",
-      "/Home/images/041_gaurika__GAURIKA1.jpg",
+      mediaUrl("/Home/images/040_gaurika__GAURIKA.jpg"),
+      mediaUrl("/Home/images/041_gaurika__GAURIKA1.jpg"),
     ],
     description:
       "A classic celebration of feminine charm with traditional floral jaal embroidery and delicate handcrafted borders.",
@@ -424,8 +426,8 @@ export const productsData: ProductItem[] = [
     badge: "Sale",
     originalPrice: 21000,
     images: [
-      "/Home/images/045_silver_muse__silvermuse1.jpg",
-      "/Home/images/046_silver_muse__silvermuse2.jpg",
+      mediaUrl("/Home/images/045_silver_muse__silvermuse1.jpg"),
+      mediaUrl("/Home/images/046_silver_muse__silvermuse2.jpg"),
     ],
     description:
       "A metallic silver dream saree woven with sheer poise. Features understated woven texture and a modern contrast border.",
@@ -447,8 +449,8 @@ export const productsData: ProductItem[] = [
     inStock: true,
     stockCount: 3,
     images: [
-      "/Home/images/047_roohani_gul__rohanigul.png",
-      "/Home/images/047_roohani_gul__rohanigul.png",
+      mediaUrl("/Home/images/047_roohani_gul__rohanigul.png"),
+      mediaUrl("/Home/images/047_roohani_gul__rohanigul.png"),
     ],
     description:
       "Roohani Gul evokes the soul of classic Indian flora, hand-embellished on gossamer fabric for unforgettable evening soirees.",
@@ -470,8 +472,8 @@ export const productsData: ProductItem[] = [
     inStock: true,
     stockCount: 3,
     images: [
-      "/Home/images/048_mehraab__mehraab.png",
-      "/Home/images/048_mehraab__mehraab.png",
+      mediaUrl("/Home/images/048_mehraab__mehraab.png"),
+      mediaUrl("/Home/images/048_mehraab__mehraab.png"),
     ],
     description:
       "Architectural elegance inspired by royal Mughal archways (Mehraab). Drapes with fluid poise for timeless occasions.",
@@ -494,8 +496,8 @@ export const productsData: ProductItem[] = [
     stockCount: 2,
     badge: "Bestseller",
     images: [
-      "/Home/images/049_gulzar__IMG_0336.jpg",
-      "/Home/images/050_gulzar__IMG_0337.jpg",
+      mediaUrl("/Home/images/049_gulzar__IMG_0336.jpg"),
+      mediaUrl("/Home/images/050_gulzar__IMG_0337.jpg"),
     ],
     description:
       "A grand regal couture ensemble featuring unmatched artisan mastery, heavy hand-embroidered velvet accents, and pure silk textures.",
@@ -517,8 +519,8 @@ export const productsData: ProductItem[] = [
     inStock: true,
     stockCount: 5,
     images: [
-      "/Home/images/051_pichwai_rooh__IMG_0330.jpg",
-      "/Home/images/052_pichwai_rooh__IMG_0331.jpg",
+      mediaUrl("/Home/images/051_pichwai_rooh__IMG_0330.jpg"),
+      mediaUrl("/Home/images/052_pichwai_rooh__IMG_0331.jpg"),
     ],
     description:
       "Inspired by traditional Pichwai paintings of Rajasthan, Pichwai Rooh brings devotional artistry into modern festive silhouettes.",
@@ -540,8 +542,8 @@ export const productsData: ProductItem[] = [
     inStock: true,
     stockCount: 4,
     images: [
-      "/Home/images/059_shahi_bagh__IMG_0060.jpg",
-      "/Home/images/059_shahi_bagh__IMG_0060.jpg",
+      mediaUrl("/Home/images/059_shahi_bagh__IMG_0060.jpg"),
+      mediaUrl("/Home/images/059_shahi_bagh__IMG_0060.jpg"),
     ],
     description:
       "An enchanting garden of royal flora captured in an effortless festive anarkali ensemble.",
@@ -563,8 +565,8 @@ export const productsData: ProductItem[] = [
     inStock: true,
     stockCount: 4,
     images: [
-      "/Home/images/061_mocha_vista__IMG_0007.jpg",
-      "/Home/images/062_mocha_vista__IMG_0001.jpg",
+      mediaUrl("/Home/images/061_mocha_vista__IMG_0007.jpg"),
+      mediaUrl("/Home/images/062_mocha_vista__IMG_0001.jpg"),
     ],
     description:
       "Warm mocha undertones enriched with contemporary embellishments. A sophisticated choice for modern festive celebrations.",

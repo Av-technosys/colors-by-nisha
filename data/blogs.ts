@@ -1,3 +1,5 @@
+import { mediaUrl } from "@/lib/media-url";
+
 export interface BlogSection {
   title?: string;
   content?: string;
@@ -31,7 +33,7 @@ export const blogPostsData: BlogPost[] = [
     author: "Nisha Vijay",
     date: "Jun 17 2026",
     readTime: "5 min read",
-    image: "/Home/images/015_kesari_rang__IMG_0124.jpg",
+    image: mediaUrl("/Home/images/015_kesari_rang__IMG_0124.jpg"),
     intro:
       "A lehenga is more than just an outfit—it's a celebration of elegance, tradition, and confidence. Whether you're attending a wedding, engagement, festive celebration, or family function, choosing the right lehenga can make all the difference.",
     sections: [
@@ -81,7 +83,7 @@ export const blogPostsData: BlogPost[] = [
     author: "Nisha Vijay",
     date: "Jul 16 2026",
     readTime: "5 min read",
-    image: "/Home/images/010_flamingo_fable__IMG_0053.jpg",
+    image: mediaUrl("/Home/images/010_flamingo_fable__IMG_0053.jpg"),
     intro:
       "Fashion evolves every season, but ethnic couture continues to honor its deep-rooted heritage while embracing contemporary sensibilities. In 2026, the intersection of understated luxury and artisanal craft takes center stage.",
     sections: [
@@ -125,7 +127,7 @@ export const blogPostsData: BlogPost[] = [
     author: "Nisha Vijay",
     date: "Jul 16 2026",
     readTime: "4 min read",
-    image: "/Home/images/005_where_heritage_meets_modern_style__WhatsApp_Image_2026-07-20_at_3.59.21_PM.jpg",
+    image: mediaUrl("/Home/images/005_where_heritage_meets_modern_style__WhatsApp_Image_2026-07-20_at_3.59.21_PM.jpg"),
     intro:
       "Ethnic fashion is no longer reserved exclusively for high-profile weddings or grand traditional galas. In modern wardrobes, ethnic ensembles have evolved into versatile style statements that effortlessly transition from intimate daytime gatherings to celebratory soirees.",
     sections: [

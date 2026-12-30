@@ -7,6 +7,7 @@ import { imageUrl } from "@/helpers/storage/s3";
 import { sanitizeBlogContent } from "@/helpers/admin/blog-content.server";
 import { getBlogContentText } from "@/helpers/admin/blog-content";
 import { blogPostsData, type BlogPost } from "@/data/blogs";
+import { mediaUrl } from "@/lib/media-url";
 
 export function formatBlogDate(dateStr: string | Date | null | undefined): string {
   if (!dateStr) return "";
@@ -24,10 +25,11 @@ export function formatBlogDate(dateStr: string | Date | null | undefined): strin
 }
 
 export async function resolveBlogBannerImage(blog: { id: string; mainBannerImage: string; updatedAt: Date }): Promise<string> {
-  if (!blog.mainBannerImage) return "/Home/images/015_kesari_rang__IMG_0124.jpg";
+  if (!blog.mainBannerImage) return mediaUrl("/Home/images/015_kesari_rang__IMG_0124.jpg");
   if (blog.mainBannerImage.startsWith("data:")) {
     return `/api/blogs/${blog.id}/image?v=${blog.updatedAt.getTime()}`;
   }
+  if (blog.mainBannerImage.startsWith("/Home/")) return mediaUrl(blog.mainBannerImage);
   if (blog.mainBannerImage.startsWith("/") || /^https?:\/\//i.test(blog.mainBannerImage)) {
     return blog.mainBannerImage;
   }

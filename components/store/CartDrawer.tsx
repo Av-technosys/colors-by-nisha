@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/Button";
 import { Portal } from "@/components/ui/Portal";
 import { useModalBehavior } from "@/components/ui/useModalBehavior";
 import { useStore } from "./StoreContext";
+import { mediaUrl } from "@/lib/media-url";
 
 export function CartDrawer() {
   const { cart, cartOpen, setCartOpen, removeFromCart, updateQuantity } = useStore();
@@ -122,7 +123,7 @@ export function CartDrawer() {
             </div>
           ) : (
             cart.map((item, index) => {
-              const itemImage = item.image || "/Home/images/015_kesari_rang__IMG_0124.jpg";
+              const itemImage = item.image || mediaUrl("/Home/images/015_kesari_rang__IMG_0124.jpg");
               return (
               <div
                 key={`${item.slug}-${item.size}-${index}`}

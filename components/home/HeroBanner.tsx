@@ -5,11 +5,12 @@ import { Icon } from "@/components/ui/Icon";
 import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { mediaUrl } from "@/lib/media-url";
 
 const slides = [
-  { image: "/Home/hero/slide-1.webp", title: "Crafted for Grand Celebrations", button: "Shop Now" },
-  { image: "/Home/hero/slide-2.webp", title: "Timeless Elegance For Modern Women", button: "Explore Now" },
-  { image: "/Home/hero/slide-3.webp", title: "Where Heritage Meets Modern Style", button: "Shop Collection" },
+  { image: mediaUrl("/Home/hero/slide-1.webp"), title: "Crafted for Grand Celebrations", button: "Shop Now" },
+  { image: mediaUrl("/Home/hero/slide-2.webp"), title: "Timeless Elegance For Modern Women", button: "Explore Now" },
+  { image: mediaUrl("/Home/hero/slide-3.webp"), title: "Where Heritage Meets Modern Style", button: "Shop Collection" },
 ];
 const ease = [0.22, 1, 0.36, 1] as const;
 

@@ -48,7 +48,7 @@ export function MobileMenuDrawer() {
         <div className="flex items-center justify-between border-b border-neutral-100 px-5 py-4">
           <h2 id="mobile-menu-title" className="sr-only">Navigation menu</h2>
           <Link href="/" onClick={() => setMenuOpen(false)} className="relative block h-14 w-12" aria-label="Colors by Nisha home">
-            <Image src={images[1]} alt="Colors by Nisha" fill sizes="80px" className="object-contain" priority />
+            <Image src={images[1]} unoptimized alt="Colors by Nisha" fill sizes="80px" className="object-contain" priority />
           </Link>
           <button
             onClick={() => setMenuOpen(false)}

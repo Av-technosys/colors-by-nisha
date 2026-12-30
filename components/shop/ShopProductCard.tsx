@@ -7,6 +7,7 @@ import { formatINR, type ProductItem } from "@/data/products";
 import { useRouter } from "next/navigation";
 import { useStore } from "@/components/store/StoreContext";
 import { IoEyeOutline } from "react-icons/io5";
+import { mediaUrl } from "@/lib/media-url";
 
 interface ShopProductCardProps {
   product: ProductItem;
@@ -50,7 +51,7 @@ export function ShopProductCard({ product, onQuickView }: ShopProductCardProps) 
     onQuickView?.(product);
   };
 
-  const primaryImage = product.images?.[0] || "/Home/images/015_kesari_rang__IMG_0124.jpg";
+  const primaryImage = product.images?.[0] || mediaUrl("/Home/images/015_kesari_rang__IMG_0124.jpg");
   const secondaryImage = product.images?.[1] || primaryImage;
 
   return (
