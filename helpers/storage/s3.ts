@@ -1,6 +1,7 @@
 import "server-only";
 
 import { UserFacingError } from "@/helpers/errors";
+import { mediaUrl } from "@/lib/media-url";
 
 import { randomUUID } from "node:crypto";
 import { DeleteObjectsCommand, GetObjectCommand, HeadObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
@@ -56,9 +57,9 @@ export async function uploadImage(file: File, folder: "products" | "blogs", maxB
 
 export async function imageUrl(key: string) {
   if (/^https?:\/\//i.test(key) || key.startsWith("/")) return key;
-  const publicUrl = process.env.AWS_S3_PUBLIC_URL?.replace(/\/$/, "");
-  const encodedKey = key.split("/").map(encodeURIComponent).join("/");
-  if (publicUrl) return `${publicUrl}/${encodedKey}`;
+  const publicUrl = process.env.AWS_S3_PUBLIC_URL;
+  // Database keys already include the bucket prefix and uploads directory.
+  if (publicUrl) return mediaUrl(key, publicUrl);
   const { client, bucket } = storage();
   try {
     return await getSignedUrl(client, new GetObjectCommand({ Bucket: bucket, Key: key }), { expiresIn: 3600 });
