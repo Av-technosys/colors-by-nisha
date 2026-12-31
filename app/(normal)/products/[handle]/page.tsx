@@ -2,10 +2,19 @@ import { ProductSkeleton } from "@/components/ui/PageSkeletons";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { getStoreProduct, getRelatedStoreProducts } from "@/helpers/store/products";
+import { productsData } from "@/data/products";
+import { getShopProducts, getStoreProduct, getRelatedStoreProducts } from "@/helpers/store/products";
 import { PDPPageContent } from "@/components/pdp/PDPPageContent";
 
 type PageProps = { params: Promise<{ handle: string }> };
+
+export async function generateStaticParams() {
+  try {
+    const products = await getShopProducts();
+    if (products.length > 0) return products.map((p) => ({ handle: p.slug }));
+  } catch {}
+  return productsData.map((p) => ({ handle: p.slug }));
+}
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { handle } = await params;

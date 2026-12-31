@@ -9,7 +9,7 @@ import { getBlogList } from "@/helpers/admin/blogs";
 import { getBlogCategories } from "@/helpers/admin/blog-categories";
 
 import { eq } from "drizzle-orm";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { db } from "@/lib/db";
 import { blogs, blogCategories } from "@/lib/db/schema";
 import { confirmImageUpload, deleteImages } from "@/helpers/storage/s3";
@@ -43,6 +43,7 @@ export async function saveBlogAction(form: FormData): Promise<MutationResult<{ i
   }
   const removedKeys: string[] = [];
   let savedId = id;
+  let previousSlug: string | undefined;
   try {
     if (id) validateId(id);
     validateId(fields.categoryId);
@@ -57,8 +58,9 @@ export async function saveBlogAction(form: FormData): Promise<MutationResult<{ i
     };
     await db.transaction(async tx => {
       if (id) {
-        const [existing] = await tx.select({ image: blogs.mainBannerImage }).from(blogs).where(eq(blogs.id, id)).for("update");
+        const [existing] = await tx.select({ image: blogs.mainBannerImage, slug: blogs.slug }).from(blogs).where(eq(blogs.id, id)).for("update");
         if (!existing) throw new UserFacingError("This blog no longer exists. Return to the list and refresh.");
+        previousSlug = existing.slug;
         if (!banner) await confirmImageUpload(existing.image);
         await tx.update(blogs).set({ ...values, ...(banner ? { mainBannerImage: banner } : {}) }).where(eq(blogs.id, id));
         if (banner && banner !== existing.image) removedKeys.push(existing.image);
@@ -72,10 +74,12 @@ export async function saveBlogAction(form: FormData): Promise<MutationResult<{ i
     return { success: false, message: actionError(error) };
   }
   await deleteImages(removedKeys);
+  revalidateTag("blogs", "max");
   revalidatePath("/admin/blogs");
   if (id) revalidatePath(`/admin/blogs/${id}/edit`);
   revalidatePath("/blog");
   revalidatePath(`/blog/${fields.slug}`);
+  if (previousSlug && previousSlug !== fields.slug) revalidatePath(`/blog/${previousSlug}`);
   return { success: true, data: { id: savedId } };
 }
 
@@ -90,17 +94,21 @@ export async function previewBlogContentAction(content: string): Promise<{ html?
 export async function deleteBlog(id: string): Promise<ActionState> {
   await requireAdmin();
   let keys: string[] = [];
+  let deletedSlugs: string[] = [];
   try {
     validateId(id);
-    const deleted = await db.delete(blogs).where(eq(blogs.id, id)).returning({ image: blogs.mainBannerImage });
+    const deleted = await db.delete(blogs).where(eq(blogs.id, id)).returning({ image: blogs.mainBannerImage, slug: blogs.slug });
     if (!deleted.length) return { error: "This blog no longer exists." };
     keys = deleted.map(row => row.image);
+    deletedSlugs = deleted.map(row => row.slug);
   } catch (error) {
     return { error: actionError(error) };
   }
   await deleteImages(keys);
+  revalidateTag("blogs", "max");
   revalidatePath("/admin/blogs");
   revalidatePath("/blog");
+  for (const slug of deletedSlugs) revalidatePath(`/blog/${slug}`);
   return {};
 }
 

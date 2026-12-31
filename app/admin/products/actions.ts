@@ -8,7 +8,7 @@ import { readCatalog } from "@/helpers/admin/catalog";
 import { getProductList } from "@/helpers/admin/products";
 
 import { and, asc, eq, inArray } from "drizzle-orm";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
 import { categories, products, productCategories, productMedia, productVariants, orderItems, orders } from "@/lib/db/schema";
@@ -116,6 +116,7 @@ export async function saveProduct(_state: ActionState, form: FormData): Promise<
   }
 
   await deleteImages(removedKeys);
+  revalidateTag("products", "max");
   revalidatePath("/admin/products");
   revalidatePath("/admin/categories");
   revalidatePath("/shop");
@@ -141,6 +142,7 @@ export async function deleteProduct(id: string): Promise<ActionState> {
     return { error: actionError(error) };
   }
   await deleteImages(keys);
+  revalidateTag("products", "max");
   revalidatePath("/admin/products");
   revalidatePath("/admin/categories");
   revalidatePath("/shop");
@@ -753,6 +755,7 @@ export async function uploadProductsCsv(formData: FormData): Promise<{ count?: n
       }
     });
 
+    revalidateTag("products", "max");
     revalidatePath("/admin/products");
     revalidatePath("/admin/categories");
     revalidatePath("/shop");
