@@ -115,6 +115,7 @@ export function Header({
           >
             <Image
               src={images[2]}
+              unoptimized
               alt="Colors by Nisha Vijay"
               fill
               sizes="100px"
@@ -125,6 +126,7 @@ export function Header({
             />
             <Image
               src={images[1]}
+              unoptimized
               alt=""
               fill
               sizes="100px"

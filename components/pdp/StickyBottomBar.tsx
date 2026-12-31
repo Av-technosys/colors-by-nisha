@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { formatINR, type ProductItem } from "@/data/products";
+import { mediaUrl } from "@/lib/media-url";
 
 
 interface StickyBottomBarProps {
@@ -56,7 +57,7 @@ export function StickyBottomBar({ product, quantity, onQuantityChange: setQuanti
         <div className="hidden lg:flex items-center gap-3.5 min-w-0">
           <div className="relative size-11 shrink-0 overflow-hidden rounded-md border border-neutral-200 bg-neutral-100">
             {(() => {
-              const img = product.images?.[0] || "/Home/images/015_kesari_rang__IMG_0124.jpg";
+              const img = product.images?.[0] || mediaUrl("/Home/images/015_kesari_rang__IMG_0124.jpg");
               return (
                 <Image
                   src={img}

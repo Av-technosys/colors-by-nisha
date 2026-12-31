@@ -4,6 +4,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { type BlogPost, getAllBlogPosts } from "@/data/blogs";
+import { mediaUrl } from "@/lib/media-url";
 
 interface BlogPageContentProps {
   posts?: BlogPost[];
@@ -59,6 +60,7 @@ export function BlogPageContent({ posts: initialPosts }: BlogPageContentProps = 
                   >
                     <Image
                       src={post.image}
+                      unoptimized={post.image.startsWith(mediaUrl("/Home/"))}
                       alt={post.title}
                       fill
                       sizes="64px"
@@ -94,6 +96,7 @@ export function BlogPageContent({ posts: initialPosts }: BlogPageContentProps = 
                   >
                     <Image
                       src={post.image}
+                      unoptimized={post.image.startsWith(mediaUrl("/Home/"))}
                       alt={post.title}
                       fill
                       sizes="(min-width: 1280px) 320px, (min-width: 768px) 50vw, 100vw"
